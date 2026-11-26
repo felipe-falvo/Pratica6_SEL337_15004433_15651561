@@ -211,8 +211,8 @@ O circuito foi montado ligando o sensor ultrassônico HC-SR04 e o led aos pinos 
 * LED: Conectado ao pino GPIO 2.
 
 <p align="center">
-  <img src="Pratica6_checkpoint2/diagrama_circuito.png" width="600"><br>
-  <sub>Diagrama de conexão entre ESP32, HC-SR04 e LED de alerta</sub>
+  <img src="diagrama_circuito.png" width="600"><br>
+  <sub>Diagrama de conexão entre ESP32, HC-SR04 e LED</sub>
 </p>
 
 ### Funcionamento do Hardware
@@ -235,7 +235,7 @@ O pino GPIO 5 envia o pulso de disparo para o sensor. O tempo de retorno do eco 
 
 - **Memória compartilhada:** tanto as tasks do FreeRTOS quanto as threads do Linux compartilham a mesma memória. Isso é prático, mas também perigoso, visto que se duas tasks mexerem na mesma variável ao mesmo tempo, pode dar erro, por isso que decidimos usar o mutex no projeto, que tem a mesma ideia do `threading.Lock()` do Python, só que para o FreeRTOS.
 
-- **Pra que serve cada um:** o Linux (como na Raspberry Pi) é feito pra coisas de alto nível, como interface e processar dados, onde não tem problema se demorar um pouquinho mais às vezes. Já o FreeRTOS na ESP32 é feito pra controlar hardware, onde um atraso pode causar erro de verdade, como perder a leitura de algum sensor por exemplo.
+- **Pra que serve cada um:** o Linux é feito pra coisas de alto nível, como interface e processar dados, onde não tem problema se demorar um pouquinho mais às vezes. Já o FreeRTOS na ESP32 é feito pra controlar hardware, onde um atraso pode causar erro de verdade, como perder a leitura de algum sensor por exemplo.
 ---
 
 ## 6. Conceitos de FreeRTOS
